@@ -1,8 +1,8 @@
 name: Deploy Live Site to GitHub Pages
 
-# 线上体验站：独立仓库 + 自定义域 mc.jint.cc.cd
-# 每次部署时拉取 gykf123/mc-java-web 的 main 最新代码构建，
-# 与主仓库的 GitHub Pages（默认 github.io 地址，别人看演示页）互不影响。
+# jint 专属线上体验站（mc.jint.cc.cd）：
+# 每次部署拉取 gykf123/mc-java-web（通用项目）的 main 最新前端构建；
+# extra/bot.html 等 jint 专用页面只存在本仓库，不污染主仓库。
 
 on:
   push:
@@ -41,6 +41,8 @@ jobs:
         env:
           VITE_GATEWAY_URL: wss://ws.jint.cc.cd:10349
         run: npm run build
+      - name: Attach jint-only pages (bot viewer)
+        run: cp extra/bot.html frontend/dist/bot.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
