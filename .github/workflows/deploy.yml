@@ -41,7 +41,7 @@ jobs:
       - name: Build
         working-directory: src/frontend
         env:
-          VITE_GATEWAY_URL: wss://ws.jint.cc.cd:10349
+          VITE_GATEWAY_URL: wss://mcgw.fesui67.de5.net/ws
         run: npm run build
       - name: Attach jint-only pages (bot viewer)
         run: cp extra/bot.html src/frontend/dist/bot.html
